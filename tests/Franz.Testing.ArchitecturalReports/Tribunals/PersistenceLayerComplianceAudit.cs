@@ -145,6 +145,13 @@ namespace Franz.Testing.ArchitecturalReports.Layers
               .Classes()
               .That()
               .ResideInAssembly(PersistenceAssembly)
+              // DbContextBase participates in the CQRS lifecycle. The mediator source
+              // generator emits this registration type into Persistence because that
+              // assembly owns the context and its dispatcher-backed persistence pipeline.
+              // Keep the exception limited to this generated composition type; all
+              // persistence implementation types remain isolated from upper layers.
+              .And()
+              .DoNotHaveNameEndingWith("FranzMediatorGeneratedRegistration")
               .Should()
               .NotDependOnAnyTypesThat()
               .ResideInNamespaceMatching($"^{prefix}\\.API(\\..*)?$")

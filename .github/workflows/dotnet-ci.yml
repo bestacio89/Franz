@@ -3,7 +3,7 @@ name: .NET CI
 on:
   pull_request:
     branches:
-      - develop
+      - Develop
   workflow_dispatch:
 
 permissions:

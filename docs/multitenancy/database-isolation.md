@@ -1,6 +1,6 @@
 # Database isolation modes
 
-Franz.Common 3.0.0 exposes three database target-selection modes through `Database:IsolationMode` (`DatabaseIsolationMode`). The relational adapters use the shared `DatabaseTargetResolver`.
+Franz.Common 3.1.0 exposes three database target-selection modes through `Database:IsolationMode` (`DatabaseIsolationMode`). The relational adapters use the shared `DatabaseTargetResolver`.
 
 These modes choose the database name for a DbContext execution. They do not provision databases, select credentials, run migrations, or replace entity-level tenant authorization.
 

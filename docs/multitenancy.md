@@ -1,6 +1,6 @@
 # Multi-tenancy integration
 
-This page is retained as a stable entry point. The complete Franz.Common 3.0.0 guidance is now organized by concern:
+This page is retained as a stable entry point. The complete Franz.Common 3.1.0 guidance is now organized by concern:
 
 - [Multi-tenancy overview](multitenancy/README.md)
 - [Fundamentals and trust boundaries](multitenancy/fundamentals.md)

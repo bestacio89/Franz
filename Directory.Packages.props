@@ -4,45 +4,45 @@
   </PropertyGroup>
   <ItemGroup>
     <!-- Franz.Common packages: keep the complete framework stack on one release. -->
-    <PackageVersion Include="Franz.Common.*" Version="3.0.0" />
-    <PackageVersion Include="Franz.Common.Business" Version="3.0.0" />
-    <PackageVersion Include="Franz.Common.Caching" Version="3.0.0" />
-    <PackageVersion Include="Franz.Common.DependencyInjection" Version="3.0.0" />
-    <PackageVersion Include="Franz.Common.EntityFramework" Version="3.0.0" />
-    <PackageVersion Include="Franz.Common.Errors" Version="3.0.0" />
-    <PackageVersion Include="Franz.Common.Hosting" Version="3.0.0" />
-    <PackageVersion Include="Franz.Common.Http" Version="3.0.0" />
-    <PackageVersion Include="Franz.Common.Http.Bootstrap" Version="3.0.0" />
-    <PackageVersion Include="Franz.Common.Http.Client" Version="3.0.0" />
-    <PackageVersion Include="Franz.Common.Http.EntityFramework" Version="3.0.0" />
-    <PackageVersion Include="Franz.Common.Logging" Version="3.0.0" />
-    <PackageVersion Include="Franz.Common.Mediator" Version="3.0.0" />
-    <PackageVersion Include="Franz.Common.Mediator.Polly" Version="3.0.0" />
-    <PackageVersion Include="Franz.Common.Mediator.OpenTelemetry" Version="3.0.0" />
-    <PackageVersion Include="Franz.Common.Mapping" Version="3.0.0" />
-    <PackageVersion Include="Franz.Common.Messaging.Bootstrap" Version="3.0.0" />
-    <PackageVersion Include="Franz.Common.Messaging.EntityFramework" Version="3.0.0" />
-    <PackageVersion Include="Franz.Common.Messaging.Hosting.Kafka" Version="3.0.0" />
-    <PackageVersion Include="Franz.Common.Messaging.Hosting.Mediator" Version="3.0.0" />
-    <PackageVersion Include="Franz.Common.Messaging.Kafka" Version="3.0.0" />
+    <PackageVersion Include="Franz.Common.*" Version="3.1.0" />
+    <PackageVersion Include="Franz.Common.Business" Version="3.1.0" />
+    <PackageVersion Include="Franz.Common.Caching" Version="3.1.0" />
+    <PackageVersion Include="Franz.Common.DependencyInjection" Version="3.1.0" />
+    <PackageVersion Include="Franz.Common.EntityFramework" Version="3.1.0" />
+    <PackageVersion Include="Franz.Common.Errors" Version="3.1.0" />
+    <PackageVersion Include="Franz.Common.Hosting" Version="3.1.0" />
+    <PackageVersion Include="Franz.Common.Http" Version="3.1.0" />
+    <PackageVersion Include="Franz.Common.Http.Bootstrap" Version="3.1.0" />
+    <PackageVersion Include="Franz.Common.Http.Client" Version="3.1.0" />
+    <PackageVersion Include="Franz.Common.Http.EntityFramework" Version="3.1.0" />
+    <PackageVersion Include="Franz.Common.Logging" Version="3.1.0" />
+    <PackageVersion Include="Franz.Common.Mediator" Version="3.1.0" />
+    <PackageVersion Include="Franz.Common.Mediator.Polly" Version="3.1.0" />
+    <PackageVersion Include="Franz.Common.Mediator.OpenTelemetry" Version="3.1.0" />
+    <PackageVersion Include="Franz.Common.Mapping" Version="3.1.0" />
+    <PackageVersion Include="Franz.Common.Messaging.Bootstrap" Version="3.1.0" />
+    <PackageVersion Include="Franz.Common.Messaging.EntityFramework" Version="3.1.0" />
+    <PackageVersion Include="Franz.Common.Messaging.Hosting.Kafka" Version="3.1.0" />
+    <PackageVersion Include="Franz.Common.Messaging.Hosting.Mediator" Version="3.1.0" />
+    <PackageVersion Include="Franz.Common.Messaging.Kafka" Version="3.1.0" />
 
-    <PackageVersion Include="Franz.Common.Bootstrap" Version="3.0.0" />
-    <PackageVersion Include="Franz.Common.MultiTenancy" Version="3.0.0" />
-    <PackageVersion Include="Franz.Common.Http.MultiTenancy" Version="3.0.0" />
-    <PackageVersion Include="Franz.Common.Messaging.Identity" Version="3.0.0" />
-    <PackageVersion Include="Franz.Common.Messaging.MultiTenancy" Version="3.0.0" />
+    <PackageVersion Include="Franz.Common.Bootstrap" Version="3.1.0" />
+    <PackageVersion Include="Franz.Common.MultiTenancy" Version="3.1.0" />
+    <PackageVersion Include="Franz.Common.Http.MultiTenancy" Version="3.1.0" />
+    <PackageVersion Include="Franz.Common.Messaging.Identity" Version="3.1.0" />
+    <PackageVersion Include="Franz.Common.Messaging.MultiTenancy" Version="3.1.0" />
 
     <!-- Microsoft and ASP.NET Core dependencies. -->
     <PackageVersion Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.3.11" />
     <PackageVersion Include="Microsoft.AspNetCore.Mvc.Core" Version="2.3.11" />
     <PackageVersion Include="Microsoft.CodeAnalysis.Common" Version="5.6.0" />
     <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.6.0" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="10.0.14" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.14" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.14" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.14" />
-    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.14" />
-    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.14" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.16" />
     <PackageVersion Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.23.0" />
 
     <!-- Third-party dependencies. -->

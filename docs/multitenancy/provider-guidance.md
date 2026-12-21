@@ -4,7 +4,7 @@ Multi-tenancy behavior is not identical across storage engines. The relational E
 
 ## Relational EF Core providers
 
-Franz.Common 3.0.0 has provider adapters for PostgreSQL, MariaDB, SQL Server, and Oracle. They share `DatabaseOptions` and `DatabaseTargetResolver` for database target selection.
+Franz.Common 3.1.0 has provider adapters for PostgreSQL, MariaDB, SQL Server, and Oracle. They share `DatabaseOptions` and `DatabaseTargetResolver` for database target selection.
 
 For relational providers:
 
@@ -53,9 +53,19 @@ Tenant-aware aggregate repositories are also available for event-sourced aggrega
 
 MongoDB's configured database name is not selected through the relational `DatabaseTargetResolver`. Do not assume the three relational isolation modes apply to MongoDB. If database-per-tenant MongoDB is required, implement and test that database/client/collection routing as an explicit application concern rather than silently treating `Database:IsolationMode` as active.
 
+## Amazon DynamoDB
+
+DynamoDB is a native document/key-value integration, not an EF Core provider and not a `DbContext` implementation. It uses the low-level AWS SDK client and explicit application document serializers, table definitions, and repositories. The framework provides tenant-aware key resolution and native document/query/transaction/batch capabilities; it does not translate relational repository or transaction semantics into DynamoDB.
+
+Select it explicitly with `Database:Provider = "dynamodb"`. At the HTTP application bootstrap boundary, register the provider through the 3.1.0 `AddDynamoDbDatabase(configuration)` extension. That registration validates the selected provider and delegates to `AddFranzDynamoDb`; it deliberately does not register EF repositories, relational transaction filters, or EF behaviors. The application remains responsible for registering its generated or manual `IDynamoDbDocumentSerializer<T>` implementations, table definitions, and document repositories.
+
+The DynamoDB tenant key resolver requires a validated tenant execution context. Tenant identity is incorporated into the physical partition key alongside the application's logical partition key; do not replace this with a single hot partition per tenant or accept caller-supplied physical partition keys. Provision tables and indexes outside request-time repository operations. Use conditional version-aware document operations for optimistic concurrency; DynamoDB batch deletes are explicitly non-atomic and report unprocessed operations, while transactional writes use native DynamoDB transaction limits and cancellation semantics.
+
+The template's current API and Consumer composition remains PostgreSQL/EF Core. It must not be switched to DynamoDB by configuration alone: its `ApplicationDbContext`, repository registrations, seeders, migrations, and outbox persistence are relational. Adopting DynamoDB requires a deliberate application persistence composition and domain-specific document mapping. Likewise, Cosmos DB and MongoDB native paths must use their own provider contracts rather than being routed through the relational `DatabaseTargetResolver`.
+
 ## Provider selection checklist
 
-- [ ] Confirm whether the integration is relational EF, EF Cosmos, native Cosmos SDK, or native MongoDB.
+- [ ] Confirm whether the integration is relational EF, EF Cosmos, native Cosmos SDK, native MongoDB, or native DynamoDB.
 - [ ] Confirm which ownership marker/document interface applies.
 - [ ] Confirm the partition key or tenant filter is enforced on every access path.
 - [ ] Confirm database/container provisioning is automated separately from runtime routing.

@@ -1,6 +1,6 @@
 # Service template setup
 
-This template targets .NET 10 and uses the Franz.Common 3.0.0 package baseline.
+This template targets .NET 10 and uses the Franz.Common 3.1.0 package baseline.
 
 ## Multi-tenancy
 
@@ -10,7 +10,9 @@ The API and Consumer hosts require validated tenant execution contexts by defaul
 
 Configuration is supplied by `appsettings.json`, environment-specific configuration, environment variables, and deployment secret stores. Never commit credentials.
 
-The API defaults to PostgreSQL for local development. The relational provider is selected by `Database:Provider` and currently supports the providers exposed by Franz.Common 3.0.0: `postgres`, `mariadb`, `sqlserver`, and `oracle`. The domain and persistence projects do not reference a provider-specific Franz package.
+The API defaults to PostgreSQL for local development. The sample host uses the EF Core relational registration path and supports `postgres`, `mariadb`, `sqlserver`, and `oracle` through `Database:Provider`. The domain and persistence projects do not reference a provider-specific Franz package.
+
+Franz.Common 3.1.0 also provides native Cosmos DB, MongoDB, and DynamoDB integrations. These are not interchangeable EF Core providers. Changing `Database:Provider` alone does not convert this sample's `ApplicationDbContext`, repositories, seeders, migrations, or transaction behavior to a document-store model. A service adopting DynamoDB must compose `AddDynamoDbDatabase(configuration)` instead of `AddRelationalDatabase<TContext>` and provide application-owned document serializers, table definitions, and repositories. Cosmos DB and MongoDB require their corresponding provider-specific context/document composition. See [persistence provider guidance](../docs/multitenancy/provider-guidance.md) before changing the storage model.
 
 Override database values through environment variables, for example:
 
