@@ -1,6 +1,6 @@
 # gRPC integration
 
-Franz.Common 3.0.0 provides gRPC call context and ordered client/server behavior pipelines. The core package is hosting-runtime independent; the ASP.NET Core adapter applies the server pipeline at the transport boundary.
+Franz.Common 3.1.0 provides gRPC call context and ordered client/server behavior pipelines. The core package is hosting-runtime independent; the ASP.NET Core adapter applies the server pipeline at the transport boundary.
 
 ## Registration
 

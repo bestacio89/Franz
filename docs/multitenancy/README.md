@@ -1,6 +1,6 @@
 # Multi-tenancy guide
 
-This guide describes how to use the multi-tenancy capabilities available in Franz.Common 3.0.0 and how to adapt the Franz service template to a concrete service.
+This guide describes how to use the multi-tenancy capabilities available in Franz.Common 3.1.0 and how to adapt the Franz service template to a concrete service.
 
 The template starts with **tenant-required HTTP and messaging boundaries** and **shared relational database isolation**. It is a secure starting profile, not a requirement that every service use the same storage topology. Select the database isolation mode deliberately and implement the application-owned tenant registry, resolution, authorization, provisioning, and operations.
 
@@ -17,7 +17,7 @@ The template starts with **tenant-required HTTP and messaging boundaries** and *
 | Background jobs and scheduled work | [Background jobs](background-jobs.md) |
 | Database provisioning, migrations, credentials, and lifecycle | [Provisioning and migrations](provisioning-migrations.md) |
 | Test strategy and isolation verification | [Testing](testing.md) |
-| Relational, Cosmos DB, and MongoDB implementation differences | [Provider guidance](provider-guidance.md) |
+| Relational, Cosmos DB, MongoDB, and DynamoDB implementation differences | [Provider guidance](provider-guidance.md) |
 
 ## Template baseline
 
@@ -60,4 +60,4 @@ Do not treat database routing as database provisioning, and do not treat tenant 
 5. Verify cache, messaging, gRPC, background-job, and administrative paths.
 6. Run the cross-tenant negative tests in [Testing](testing.md) before deployment.
 
-For the package-level contracts, consult the Franz.Common 3.0.0 documentation for `Franz.Common.MultiTenancy`, `Franz.Common.Http.MultiTenancy`, `Franz.Common.Messaging.MultiTenancy`, and the relevant persistence adapter.
+For the package-level contracts, consult the Franz.Common 3.1.0 documentation for `Franz.Common.MultiTenancy`, `Franz.Common.Http.MultiTenancy`, `Franz.Common.Messaging.MultiTenancy`, and the relevant persistence adapter.
