@@ -65,7 +65,7 @@ The template's current API and Consumer composition remains PostgreSQL/EF Core. 
 
 ## Provider selection checklist
 
-- [ ] Confirm whether the integration is relational EF, EF Cosmos, native Cosmos SDK, or native MongoDB.
+- [ ] Confirm whether the integration is relational EF, EF Cosmos, native Cosmos SDK, native MongoDB, or native DynamoDB.
 - [ ] Confirm which ownership marker/document interface applies.
 - [ ] Confirm the partition key or tenant filter is enforced on every access path.
 - [ ] Confirm database/container provisioning is automated separately from runtime routing.
